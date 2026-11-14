@@ -11,19 +11,12 @@ import sguichard.receipemanager.repositories.ScrutinsRepository
 fun ProfilePage(){
     val scrutinsRepository = ScrutinsRepository
     LaunchedEffect(true) {
-        val result = scrutinsRepository.getScrutins()
+        val result = scrutinsRepository.getScrutinByUid("VTANR5L17V9856")
         result.fold(
             onSuccess = { data ->
-                data.forEach { scrutin ->
-                    Log.v("------------", "--------------------")
-                    Log.v("UID", scrutin.uid)
-                    Log.v("Titre", scrutin.titre)
-                    Log.v("date", scrutin.date)
-                    Log.v("numero", scrutin.numero.toString())
-                    Log.v("dossier legi", scrutin.dossierLegislatif.toString())
-                    Log.v("accepted ?", scrutin.isAccept.toString())
-                }
-                Log.v("Test Scrutins", data.toString())
+                Log.v("summary", data.scrutinSummary.toString())
+                Log.v("resultat", data.resultat.toString())
+                Log.v("resultatGroupe", data.resultatParGroupe.toString())
             },
             onFailure = {
 

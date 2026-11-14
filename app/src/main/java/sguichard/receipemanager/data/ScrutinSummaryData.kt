@@ -9,7 +9,17 @@ import sguichard.receipemanager.data.serializer.StringAccepteBooleanSerializer
 data class DataGroupeS(@SerialName("data") val data: ScrutinsData)
 
 @Serializable
+data class DataSingleS(@SerialName("data") val data: ScrutinDetail)
+
+@Serializable
 data class ScrutinsData(@SerialName("results") val scrutinsList: List<ScrutinSummary>)
+
+@Serializable
+data class ScrutinDetail(
+    @SerialName("scrutin") val scrutinSummary: ScrutinSummary,
+    @SerialName("results_global") val resultat: ResultatVote,
+    @SerialName("results_by_group") val resultatParGroupe: List<ResultatParGroupe>
+)
 
 @Serializable
 data class ScrutinSummary(
@@ -22,6 +32,26 @@ data class ScrutinSummary(
     @Serializable(with = StringAccepteBooleanSerializer::class) @SerialName("sort_code")
     val isAccept: Boolean,
     @SerialName("objet") val dossierLegislatif: DossierLegislatifObject
+)
+
+@Serializable
+data class ResultatVote(
+    val pour: Int,
+    val contre: Int,
+    val abstention: Int,
+    @SerialName("non_votant")val nonVotant: Int,
+    val total: Int,
+    val majoriteRequise: Int = (pour + contre)/2 + 1
+)
+
+@Serializable
+data class ResultatParGroupe(
+    @SerialName("groupe_uid")val groupeUid: String,
+    val pour: Int,
+    val contre: Int,
+    val abstention: Int,
+    @SerialName("non_votant")val nonVotant: Int,
+    val total: Int
 )
 
 @Serializable
