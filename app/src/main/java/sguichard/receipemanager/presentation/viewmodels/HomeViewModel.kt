@@ -24,6 +24,10 @@ class HomeViewModel: ViewModel() {
     private val _uiState :MutableStateFlow<HomeUIState> = MutableStateFlow(HomeUIState(listOf(), null, true))
     val uiState: StateFlow<HomeUIState> = _uiState.asStateFlow()
 
+    fun fetchScrutins(){
+        viewModelScope.launch {  }
+    }
+
     fun fetchGroupesPolitiques() {
         viewModelScope.launch {
             _uiState.update { currentState ->
