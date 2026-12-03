@@ -10,19 +10,19 @@ import kotlinx.coroutines.launch
 import sguichard.receipemanager.data.GroupePolitique
 import sguichard.receipemanager.repositories.GroupesPolitiquesRepository
 
-data class HomeUIState(
+data class GroupesPolitiquesUIState(
     val groupesPolitiques: List<GroupePolitique>,
     val groupePolitique: GroupePolitique?,
     val isLoading: Boolean,
     val error: String? = null
 )
 
-class HomeViewModel: ViewModel() {
+class GroupesPolitiquesViewModel: ViewModel() {
 
     private val groupePolitiqueRepositories = GroupesPolitiquesRepository
 
-    private val _uiState :MutableStateFlow<HomeUIState> = MutableStateFlow(HomeUIState(listOf(), null, true))
-    val uiState: StateFlow<HomeUIState> = _uiState.asStateFlow()
+    private val _uiState :MutableStateFlow<GroupesPolitiquesUIState> = MutableStateFlow(GroupesPolitiquesUIState(listOf(), null, true))
+    val uiState: StateFlow<GroupesPolitiquesUIState> = _uiState.asStateFlow()
 
     fun fetchScrutins(){
         viewModelScope.launch {  }

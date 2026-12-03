@@ -4,18 +4,18 @@ import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
 @Serializable
-sealed interface HomeKey : NavKey
+sealed interface GroupesPolitiquesKey : NavKey
 
 @Serializable
-data object Home : HomeKey
+data object GroupesPolitiques : GroupesPolitiquesKey
 
 @Serializable
-data class HomeDetail(val id: String) : HomeKey
+data class GroupesPolitiquesDetail(val id: String) : GroupesPolitiquesKey
 
 @Serializable
-data object Search : NavKey
+data object DeputesKey : NavKey
 
 @Serializable
-data object Profile : NavKey
+data object ScrutinsKey : NavKey
 
-enum class MainTab { HOME, SEARCH, PROFILE }
+enum class MainTab { GROUPES_POLITIQUES, DEPUTES, SCRUTINS }

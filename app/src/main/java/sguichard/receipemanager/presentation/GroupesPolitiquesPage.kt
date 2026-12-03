@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CardDefaults
@@ -19,17 +18,16 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import sguichard.receipemanager.app.AppButton
-import sguichard.receipemanager.datasource.api.NetworkDataSource
-import sguichard.receipemanager.presentation.viewmodels.HomeViewModel
+import sguichard.receipemanager.presentation.viewmodels.GroupesPolitiquesViewModel
 
 @Composable
-fun HomePage(
-    homeViewModel: HomeViewModel = viewModel(),
+fun GroupesPolitiquesPage(
+    groupesPolitiquesViewModel: GroupesPolitiquesViewModel = viewModel(),
 ) {
-    val uiState = homeViewModel.uiState.collectAsStateWithLifecycle()
+    val uiState = groupesPolitiquesViewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(true) {
-        homeViewModel.fetchGroupesPolitiques()
+        groupesPolitiquesViewModel.fetchGroupesPolitiques()
     }
 
     if (uiState.value.isLoading) {
@@ -80,7 +78,7 @@ fun HomePage(
                 AppButton(
                     text = "Recharger groupe politique ", maxWidth = true,
                 ) {
-                    homeViewModel.fetchGroupesPolitiques()
+                    groupesPolitiquesViewModel.fetchGroupesPolitiques()
                 }
             }
 
