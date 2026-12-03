@@ -24,9 +24,7 @@ class GroupesPolitiquesViewModel: ViewModel() {
     private val _uiState :MutableStateFlow<GroupesPolitiquesUIState> = MutableStateFlow(GroupesPolitiquesUIState(listOf(), null, true))
     val uiState: StateFlow<GroupesPolitiquesUIState> = _uiState.asStateFlow()
 
-    fun fetchScrutins(){
-        viewModelScope.launch {  }
-    }
+
 
     fun fetchGroupesPolitiques() {
         viewModelScope.launch {
