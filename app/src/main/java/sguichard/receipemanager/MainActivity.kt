@@ -5,7 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -18,22 +17,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation3.runtime.NavBackStack
-import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import sguichard.receipemanager.data.Home
-import sguichard.receipemanager.data.HomeDetail
+import sguichard.receipemanager.data.GroupesPolitiques
 import sguichard.receipemanager.data.MainTab
-import sguichard.receipemanager.data.Profile
-import sguichard.receipemanager.data.Search
-import sguichard.receipemanager.presentation.HomePage
-import sguichard.receipemanager.presentation.ProfilePage
-import sguichard.receipemanager.presentation.SearchPage
+import sguichard.receipemanager.data.ScrutinsKey
+import sguichard.receipemanager.data.DeputesKey
+import sguichard.receipemanager.presentation.GroupesPolitiquesPage
+import sguichard.receipemanager.presentation.ScrutinsPage
+import sguichard.receipemanager.presentation.DeputesPage
 import sguichard.receipemanager.ui.theme.ReceipeManagerTheme
 
 class MainActivity : ComponentActivity() {
@@ -51,55 +45,55 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun ReceipeManagerAppMain() {
     var selectedTab by rememberSaveable() {
-        mutableStateOf( value = MainTab.HOME)
+        mutableStateOf( value = MainTab.GROUPES_POLITIQUES)
     }
 
     Scaffold(
         bottomBar = {
             NavigationBar {
                 NavigationBarItem(
-                    selected = selectedTab == MainTab.HOME,
-                    onClick = {selectedTab = MainTab.HOME},
-                    icon = { Icon(painterResource(R.drawable.ic_home), null)},
-                    label = {Text(text = "Accueil")}
+                    selected = selectedTab == MainTab.GROUPES_POLITIQUES,
+                    onClick = {selectedTab = MainTab.GROUPES_POLITIQUES},
+                    icon = { Icon(painterResource(R.drawable.outline_account_balance_24), null)},
+                    label = {Text(text = "Groupes Politiques")}
                 )
                 NavigationBarItem(
-                    selected = selectedTab == MainTab.SEARCH,
-                    onClick = {selectedTab = MainTab.SEARCH},
-                    icon = { Icon(painterResource(R.drawable.baseline_location_searching_24), null)},
-                    label = {Text(text = "Recherche")}
-                )
-                NavigationBarItem(
-                    selected = selectedTab == MainTab.PROFILE,
-                    onClick = {selectedTab = MainTab.PROFILE},
+                    selected = selectedTab == MainTab.DEPUTES,
+                    onClick = {selectedTab = MainTab.DEPUTES},
                     icon = { Icon(painterResource(R.drawable.baseline_person_24), null)},
-                    label = {Text(text = "Profil")}
+                    label = {Text(text = "Députés")}
+                )
+                NavigationBarItem(
+                    selected = selectedTab == MainTab.SCRUTINS,
+                    onClick = {selectedTab = MainTab.SCRUTINS},
+                    icon = { Icon(painterResource(R.drawable.outline_contract_24), null)},
+                    label = {Text(text = "Scrutins")}
                 )
             }
         },
     )
     { padding ->
-        val homeBackStack = rememberNavBackStack(Home)
-        val searchBackStack = rememberNavBackStack(Search)
-        val profileBackStack = rememberNavBackStack(Profile)
+        val homeBackStack = rememberNavBackStack(GroupesPolitiques)
+        val searchBackStack = rememberNavBackStack(DeputesKey)
+        val profileBackStack = rememberNavBackStack(ScrutinsKey)
         Box(modifier = Modifier.padding(padding)) {
             when(selectedTab){
-                MainTab.HOME -> NavDisplay(
+                MainTab.GROUPES_POLITIQUES -> NavDisplay(
                     backStack = homeBackStack,
                     entryProvider = entryProvider {
-                        entry<Home> { HomePage() }
+                        entry<GroupesPolitiques> { GroupesPolitiquesPage() }
                     }
                 )
-                MainTab.SEARCH -> NavDisplay(
+                MainTab.DEPUTES -> NavDisplay(
                     backStack = searchBackStack,
                     entryProvider = entryProvider {
-                        entry<Search> { SearchPage() }
+                        entry<DeputesKey> { DeputesPage() }
                     }
                 )
-                MainTab.PROFILE -> NavDisplay(
+                MainTab.SCRUTINS -> NavDisplay(
                     backStack = profileBackStack,
                     entryProvider = entryProvider {
-                        entry<Profile> { ProfilePage() }
+                        entry<ScrutinsKey> { ScrutinsPage() }
                     }
                 )
             }

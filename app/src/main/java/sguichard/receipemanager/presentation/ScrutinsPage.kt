@@ -1,10 +1,10 @@
 package sguichard.receipemanager.presentation
 
+import android.util.Log
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CardDefaults
@@ -19,17 +19,17 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import sguichard.receipemanager.app.AppButton
-import sguichard.receipemanager.datasource.api.NetworkDataSource
-import sguichard.receipemanager.presentation.viewmodels.HomeViewModel
+import sguichard.receipemanager.presentation.viewmodels.ScrutinsViewModel
+import sguichard.receipemanager.repositories.ScrutinsRepository
 
 @Composable
-fun HomePage(
-    homeViewModel: HomeViewModel = viewModel(),
-) {
-    val uiState = homeViewModel.uiState.collectAsStateWithLifecycle()
+fun ScrutinsPage(
+    scrutinsViewModel: ScrutinsViewModel = viewModel()
+){
+    val uiState = scrutinsViewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(true) {
-        homeViewModel.fetchGroupesPolitiques()
+        scrutinsViewModel.fetchScrutins()
     }
 
     if (uiState.value.isLoading) {
@@ -45,8 +45,8 @@ fun HomePage(
                     .fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
 
-            ) {
-                uiState.value.groupesPolitiques.forEach { groupePolitique ->
+                ) {
+                uiState.value.scrutins.forEach { scrutin ->
                     ElevatedCard(
                         modifier = Modifier
                             .padding(10.dp, 5.dp)
@@ -57,13 +57,19 @@ fun HomePage(
                     ) {
                         Row() {
                             Text(
-                                text = "${groupePolitique.abbr} - ${groupePolitique.name}",
+                                text = "Scrutin n°${scrutin.numero} : ${scrutin.titre}",
                                 modifier = Modifier.padding(10.dp, 5.dp)
                             )
                         }
                         Row() {
                             Text(
-                                text = "Nombre de député.es : ${groupePolitique.effectif}",
+                                text = "Dossier Legislatif : ${scrutin.dossierLegislatif.dossierLegislatif.libelle}",
+                                modifier = Modifier.padding(10.dp, 5.dp)
+                            )
+                        }
+                        Row() {
+                            Text(
+                                text = "Adopté : ${scrutin.isAccept}",
                                 modifier = Modifier.padding(10.dp, 5.dp)
                             )
                         }
@@ -78,9 +84,9 @@ fun HomePage(
                 }
 
                 AppButton(
-                    text = "Recharger groupe politique ", maxWidth = true,
+                    text = "Recharger scrutins", maxWidth = true,
                 ) {
-                    homeViewModel.fetchGroupesPolitiques()
+                    scrutinsViewModel.fetchScrutins()
                 }
             }
 

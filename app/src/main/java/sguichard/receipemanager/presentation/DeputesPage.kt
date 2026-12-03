@@ -5,8 +5,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 
 @Composable
-fun ProfilePage(){
+fun DeputesPage() {
     Column{
-        Text(text = "Hello, ProfilePage")
+        Text(text = "Hello, SearchPage")
     }
 }

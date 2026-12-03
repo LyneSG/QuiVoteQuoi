@@ -48,4 +48,13 @@ object NetworkDataSource {
             .create(DeputesService::class.java)
     }
 
+    val scrutinsService: ScrutinsService by lazy {
+        Retrofit.Builder()
+            .client(client)
+            .baseUrl(BASE_URL)
+            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+            .build()
+            .create(ScrutinsService::class.java)
+    }
+
 }
