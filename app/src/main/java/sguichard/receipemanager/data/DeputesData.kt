@@ -10,7 +10,10 @@ data class DataGroupD(@SerialName("data") val data : DeputesData)
 data class DataSingleD(@SerialName("data") val data : DeputeData)
 
 @Serializable
-data class DeputesData(@SerialName("results") val deputesList: List<Depute>)
+data class DeputesData(
+    @SerialName("results") val deputesList: List<Depute>,
+    val pagination: Pagination
+    )
 
 @Serializable
 data class DeputeData(@SerialName("deputy") val depute : Depute)
