@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CardDefaults
@@ -36,16 +37,13 @@ fun DeputesPage(
             text = "Chargement en  cours"
         )
     } else {
-        Column(modifier = Modifier.fillMaxWidth()) {
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
 
-            Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-
-                ) {
-                uiState.value.deputes.forEach { depute ->
+            ) {
+            uiState.value.deputes.forEach { depute ->
+                item {
                     ElevatedCard(
                         modifier = Modifier
                             .padding(10.dp, 5.dp)
@@ -56,7 +54,7 @@ fun DeputesPage(
                     ) {
                         Row() {
                             Text(
-                                text = "${depute.nom.uppercase()} - ${depute.prenom}",
+                                text = "${depute.nom.uppercase()} ${depute.prenom}",
                                 modifier = Modifier.padding(10.dp, 5.dp)
                             )
                         }
@@ -75,21 +73,24 @@ fun DeputesPage(
                     }
                 }
 
-                uiState.value.error?.let { error ->
+            }
+
+            uiState.value.error?.let { error ->
+                item {
                     Text(
                         color = Color.Red,
                         text = "Erreur : $error"
                     )
                 }
+            }
 
+            item {
                 AppButton(
                     text = "Recharger groupe politique ", maxWidth = true,
                 ) {
                     deputesViewModel.fetchDeputes()
                 }
             }
-
         }
-
     }
 }
