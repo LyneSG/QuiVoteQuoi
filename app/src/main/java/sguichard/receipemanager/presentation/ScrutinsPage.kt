@@ -61,11 +61,13 @@ fun ScrutinsPage(
                                 modifier = Modifier.padding(10.dp, 5.dp)
                             )
                         }
-                        Row() {
-                            Text(
-                                text = "Dossier Legislatif : ${scrutin.dossierLegislatif.dossierLegislatif.libelle}",
-                                modifier = Modifier.padding(10.dp, 5.dp)
-                            )
+                        if(scrutin.dossierLegislatif != null){
+                            Row() {
+                                Text(
+                                    text = "Dossier Legislatif : ${scrutin.dossierLegislatif.dossierLegislatif.libelle}",
+                                    modifier = Modifier.padding(10.dp, 5.dp)
+                                )
+                            }
                         }
                         Row() {
                             Text(

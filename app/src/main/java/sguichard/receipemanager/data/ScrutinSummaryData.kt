@@ -12,7 +12,10 @@ data class DataGroupeS(@SerialName("data") val data: ScrutinsData)
 data class DataSingleS(@SerialName("data") val data: ScrutinDetail)
 
 @Serializable
-data class ScrutinsData(@SerialName("results") val scrutinsList: List<ScrutinSummary>)
+data class ScrutinsData(
+    @SerialName("results") val scrutinsList: List<ScrutinSummary>,
+    val pagination: Pagination
+)
 
 @Serializable
 data class ScrutinDetail(
@@ -31,7 +34,7 @@ data class ScrutinSummary(
     val titre: String,
     @Serializable(with = StringAccepteBooleanSerializer::class) @SerialName("sort_code")
     val isAccept: Boolean,
-    @SerialName("objet") val dossierLegislatif: DossierLegislatifObject
+    @SerialName("objet") val dossierLegislatif: DossierLegislatifObject?
 )
 
 @Serializable

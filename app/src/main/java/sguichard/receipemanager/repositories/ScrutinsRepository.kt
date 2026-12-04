@@ -9,9 +9,9 @@ object ScrutinsRepository {
 
     val networkService = NetworkDataSource.scrutinsService
 
-    suspend fun getScrutins(): Result<List<ScrutinSummary>>{
+    suspend fun getScrutins(page: Int = 1): Result<List<ScrutinSummary>>{
         try {
-            val scrutins = networkService.getScrutins().data.scrutinsList
+            val scrutins = networkService.getScrutins(page).data.scrutinsList
             return Result.success(scrutins)
         } catch (e: Exception){
             Log.e("getScrutins", e.toString())
