@@ -7,6 +7,5 @@ import kotlinx.serialization.Serializable
 data class Pagination(
     val page: Int,
     @SerialName("page_size") val pageSize: Int,
-    @SerialName("next_page") val nextPage: Int,
-    @SerialName("count_total") val countTotal: Int
+    @SerialName("next_page") val nextPage: Int?
 )
