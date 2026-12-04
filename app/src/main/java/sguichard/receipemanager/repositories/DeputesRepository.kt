@@ -2,6 +2,7 @@ package sguichard.receipemanager.repositories
 
 import android.util.Log
 import sguichard.receipemanager.data.Depute
+import sguichard.receipemanager.data.ScrutinSummary
 import sguichard.receipemanager.datasource.api.NetworkDataSource
 
 object DeputesRepository {
@@ -10,8 +11,16 @@ object DeputesRepository {
 
     suspend fun getDeputes(): Result<List<Depute>>{
         try {
-            val deputes = networkService.getDeputes().data.deputesList
-            return Result.success(deputes)
+            var data = DeputesRepository.networkService.getDeputes().data
+            var pagination = data.pagination
+            val deputesList: MutableList<Depute> = data.deputesList.toMutableList()
+
+            while (pagination.nextPage != null){
+                data = DeputesRepository.networkService.getDeputes(pagination.nextPage).data
+                pagination = data.pagination
+                deputesList.addAll(data.deputesList)
+            }
+            return Result.success(deputesList)
         } catch (e: Exception){
             Log.e("getDeputes", e.toString())
             return Result.failure(e)
