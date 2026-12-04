@@ -20,6 +20,9 @@ object DeputesRepository {
                 pagination = data.pagination
                 deputesList.addAll(data.deputesList)
             }
+            deputesList.sortWith (
+                compareBy<Depute>( { it.groupeAbbr },{ it.nom }, { it.prenom })
+            )
             return Result.success(deputesList)
         } catch (e: Exception){
             Log.e("getDeputes", e.toString())

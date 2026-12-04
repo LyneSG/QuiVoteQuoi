@@ -13,7 +13,7 @@ object GroupesPolitiquesRepository {
         try{
             val groupesPolitiques = networkService.getGroupesPolitiques().data.groupesPolitiquesList
             Log.v("getGroupesPolitiques", groupesPolitiques.toString())
-            return Result.success(groupesPolitiques)
+            return Result.success(groupesPolitiques.sortedByDescending { it.effectif })
         } catch (e: Exception){
             Log.e("getGroupesPolitiques", e.toString())
             return Result.failure(e)
@@ -31,5 +31,4 @@ object GroupesPolitiquesRepository {
         }
 
     }
-
 }
